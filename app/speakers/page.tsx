@@ -1,4 +1,49 @@
+'use client';
+
+import { useRef, useState } from 'react';
+import type { MouseEvent } from 'react';
+
+const featuredSpeakers = [
+    { name: 'Nirmala Sitharaman', designation: 'Finance Minister, India', description: 'Sitharaman previously served as the 28th Defence Minister from 2017 to 2019, thereby becoming Indias second female defence minister and the second female finance minister after Indira Gandhi, and the first full-time female minister to hold each of those portfolios.', image: '/nirmalas.jpg' },
+    { name: 'Nita Ambani', designation: 'Chairperson, Reliance Foundation', description: 'Sitharaman previously served as the 28th Defence Minister from 2017 to 2019, thereby becoming Indias second female defence minister and the second female finance minister after Indira Gandhi, and the first full-time female minister to hold each of those portfolios.', image: '/nita-ambani.jpg' },
+    { name: 'Sanjay Malhotra', designation: 'Governor, RBI', description: 'Sitharaman previously served as the 28th Defence Minister from 2017 to 2019, thereby becoming Indias second female defence minister and the second female finance minister after Indira Gandhi, and the first full-time female minister to hold each of those portfolios.', image: '/sanjay-malhotra.jpg' },
+    { name: 'Piyush Goel', designation: 'Minister of Commerce and Industry', description: 'Sitharaman previously served as the 28th Defence Minister from 2017 to 2019, thereby becoming Indias second female defence minister and the second female finance minister after Indira Gandhi, and the first full-time female minister to hold each of those portfolios.', image: '/piyush-goel.jpg' },
+];
+
 export default function Speakers () {
+    const [activeSpeaker, setActiveSpeaker] = useState<number | null>(null);
+    const [transitionDirection, setTransitionDirection] = useState<'next' | 'previous'>('next');
+    const speakerDialogRef = useRef<HTMLDialogElement>(null);
+
+    const openSpeaker = (index: number) => {
+        setTransitionDirection('next');
+        setActiveSpeaker(index);
+        speakerDialogRef.current?.showModal();
+    };
+
+    const showNextSpeaker = () => {
+        setTransitionDirection('next');
+        setActiveSpeaker((index) => index === null ? 0 : (index + 1) % featuredSpeakers.length);
+    };
+
+    const showPreviousSpeaker = () => {
+        setTransitionDirection('previous');
+        setActiveSpeaker((index) => index === null ? featuredSpeakers.length - 1 : (index - 1 + featuredSpeakers.length) % featuredSpeakers.length);
+    };
+
+    const dismissOnBackdrop = (event: MouseEvent<HTMLDialogElement>) => {
+        const dialog = speakerDialogRef.current;
+        const bounds = dialog?.getBoundingClientRect();
+        const clickedOutside = bounds && (
+            event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom
+        );
+
+        if (event.target === dialog && clickedOutside) {
+            dialog?.close();
+        }
+    };
+
     return (
         <>
         <section className="spclsect">
@@ -18,49 +63,21 @@ export default function Speakers () {
 
                 <div className="guestwrap">
                     <div className="mnguestwrap">
-                        <div className="gstbox" data-img="/nirmalas.jpg" data-name="Nirmala Sitharaman"
-                            data-desg="Finance Minister, India"
-                            data-desc="Sitharaman previously served as the 28th Defence Minister from 2017 to 2019, thereby becoming India's second female defence minister and the second female finance minister after Indira Gandhi, and the first full-time female minister to hold each of those portfolios.">
-                            <div className="imgbox"><img src="/nirmalas.jpg" alt="" />
-                                <div className="plusbox"></div>
-                            </div>
-                            <div className="splgstname">nirmala sitharaman</div>
-                            <div className="splgstdesg">Finance Minster, India</div>
-
-                        </div>
-                        <div className="gstbox" data-img="/nita-ambani.jpg" data-name="Nita Ambani"
-                            data-desg="Chairperson, Reliance Foundation"
-                            data-desc="Sitharaman previously served as the 28th Defence Minister from 2017 to 2019, thereby becoming India's second female defence minister and the second female finance minister after Indira Gandhi, and the first full-time female minister to hold each of those portfolios.">
-                            <div className="imgbox">
-                                <img src="/nita-ambani.jpg" alt="Nita Ambani" />
-                                <div className="plusbox"></div>
-                            </div>
-                            <div className="splgstname">Nita Ambani</div>
-                            <div className="splgstdesg">Chairperson, Reliance Foundation</div>
-                        </div>
-
-                        <div className="gstbox" data-img="/sanjay-malhotra.jpg" data-name="Sanjay Malhotra"
-                            data-desg="Governor, RBI"
-                            data-desc="Sitharaman previously served as the 28th Defence Minister from 2017 to 2019, thereby becoming India's second female defence minister and the second female finance minister after Indira Gandhi, and the first full-time female minister to hold each of those portfolios.">
-                            <div className="imgbox">
-                                <img src="/sanjay-malhotra.jpg" alt="Sanjay Malhotra" />
-                                <div className="plusbox"></div>
-                            </div>
-                            <div className="splgstname">Sanjay Malhotra</div>
-                            <div className="splgstdesg">Governor, RBI</div>
-                        </div>
-
-                        <div className="gstbox" data-img="/piyush-goel.jpg" data-name="Piyush Goel"
-                            data-desg="Minister of Commerce and Industry"
-                            data-desc="Sitharaman previously served as the 28th Defence Minister from 2017 to 2019, thereby becoming India's second female defence minister and the second female finance minister after Indira Gandhi, and the first full-time female minister to hold each of those portfolios.">
-                            <div className="imgbox">
-                                <img src="/piyush-goel.jpg" alt="Piyush Goel" />
-                                <div className="plusbox"></div>
-                            </div>
-                            <div className="splgstname">Piyush Goel</div>
-                            <div className="splgstdesg">Minister of Commerce and Industry</div>
-                        </div>
-
+                        {featuredSpeakers.map((speaker, index) => (
+                            <article className="gstbox" key={speaker.name}>
+                                <button
+                                    type="button"
+                                    className="imgbox speaker-img-trigger"
+                                    onClick={() => openSpeaker(index)}
+                                    aria-label={`View ${speaker.name} details`}
+                                >
+                                    <img src={speaker.image} alt="" />
+                                    <span className="plusbox" aria-hidden="true" />
+                                </button>
+                                <div className="splgstname">{speaker.name}</div>
+                                <div className="splgstdesg">{speaker.designation}</div>
+                            </article>
+                        ))}
                     </div>
 
                     <div className="othguestwrap gradborder">
@@ -185,13 +202,48 @@ export default function Speakers () {
         </section>
 
 
-        <div id="popupModal" className="popup-modal">
-            <div className="popup-content">
-                <span className="close-btn">×</span>
-                <div className="popup-slider">
-                </div>
-            </div>
-        </div>
+        <dialog
+            ref={speakerDialogRef}
+            className="speaker-dialog"
+            aria-labelledby="speaker-dialog-name"
+            closedby="any"
+            onClick={dismissOnBackdrop}
+            onClose={() => setActiveSpeaker(null)}
+        >
+            {activeSpeaker !== null && (
+                <>
+                    <form method="dialog" className="speaker-dialog-close-form">
+                        <button type="submit" className="speaker-dialog-close" aria-label="Close speaker details" autoFocus>
+                            <span aria-hidden="true">×</span>
+                        </button>
+                    </form>
+                    <div className="speaker-dialog-content">
+                        <div
+                            key={activeSpeaker}
+                            className={`speaker-dialog-speaker speaker-dialog-speaker--${transitionDirection}`}
+                        >
+                            <img src={featuredSpeakers[activeSpeaker].image} alt={featuredSpeakers[activeSpeaker].name} />
+                            <div className="speaker-dialog-details">
+                                <p className="speaker-dialog-position" aria-live="polite" aria-atomic="true">
+                                    Speaker {activeSpeaker + 1} of {featuredSpeakers.length}
+                                </p>
+                                <h1 id="speaker-dialog-name">{featuredSpeakers[activeSpeaker].name}</h1>
+                                <p>{featuredSpeakers[activeSpeaker].designation}</p>
+                                <p className="speaker-info">{featuredSpeakers[activeSpeaker].description}</p>
+                            </div>
+                        </div>
+                        <div className="speaker-dialog-navigation">
+                            <button type="button" className="speaker-dialog-nav-button" onClick={showPreviousSpeaker}>
+                                <span aria-hidden="true">‹</span> Previous speaker
+                            </button>
+                            <button type="button" className="speaker-dialog-nav-button" onClick={showNextSpeaker}>
+                                Next speaker <span aria-hidden="true">›</span>
+                            </button>
+                        </div>
+                    </div>
+                </>
+            )}
+        </dialog>
         </>
     )
 }
