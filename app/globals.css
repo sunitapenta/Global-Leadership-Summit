@@ -58,9 +58,8 @@
   }
 
 body {
-  background: #0a0a0a;
-  color: #ededed;
-  font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
 }
 
 .cs-page {
@@ -1314,156 +1313,211 @@ body {
                 text-decoration: none;
             }
 
-            .popup-modal {
-                display: none;
-                position: fixed;
-                top: 0;
-                left: 0;
+            .speaker-img-trigger {
+                display: block;
                 width: 100%;
-                height: 100%;
-                background: rgba(0, 0, 0, 0.8);
-                z-index: 9999;
-                justify-content: center;
-                align-items: center;
+                background: transparent;
+                cursor: pointer;
             }
 
-            .popup-content {
-                background: #fff;
-                max-width: 700px;
-                width: 90%;
-                display: flex;
-                flex-direction: column;
-                padding: 20px;
-                position: relative;
-                animation: popupIn 0.4s ease forwards;
-                transform: scale(0.8);
-                opacity: 0;
+            .speaker-img-trigger:focus-visible {
+                outline: 3px solid #C18A2C;
+                outline-offset: 3px;
             }
 
-            @keyframes popupIn {
-                to {
-                    transform: scale(1);
-                    opacity: 1;
-                }
+            .speaker-img-trigger .plusbox {
+                display: block;
             }
 
-            .close-btn {
+            .speaker-dialog[open] {
+                display: block;
+            }
+
+            .speaker-dialog:modal {
+                overscroll-behavior: contain;
+            }
+
+            .speaker-dialog::backdrop {
+                overflow: hidden;
+                overscroll-behavior: contain;
+                background: rgb(0 0 0 / 82%);
+                backdrop-filter: blur(3px);
+            }
+
+            .speaker-dialog {
+                position: fixed;
+                width: min(700px, calc(100% - 32px));
+                max-height: min(90dvh, 640px);
+                margin: auto;
+                padding:20px;
+                overflow: auto;
+                border: 1px solid #C18A2C;
+                background: #111;
+                color: #fff;
+                overflow:hidden;
+            }
+
+            .speaker-dialog-close-form {
                 position: absolute;
                 top: 10px;
-                right: 15px;
-                font-size: 24px;
-                font-weight: bold;
-                color: #000;
-                cursor: pointer;
-            }
-
-            .popup-slider {
-                width: 100%;
-                max-width: 700px;
-            }
-
-            .popup-slider .slick-arrow {
-                border: none;
-                background: url(/arrnext.png) transparent;
-                text-indent: -99999px;
-                background-size: contain;
-                position: absolute;
-                width: 54px;
-                height: 54px;
-                top: 35%;
-                cursor: pointer;
-            }
-
-            .popup-slider .slick-arrow.slick-disabled {
-                filter: brightness(0.5);
-            }
-
-            .popup-slider .slick-next {
-                right: -120px;
-            }
-
-            .popup-slider .slick-prev {
-                left: -120px;
-                transform: rotate(180deg);
-            }
-
-            .slide-item .slide-inner {
-                display: flex;
-                flex-direction: row;
-                align-items: flex-start;
-                justify-content: flex-start;
-                gap: 20px;
-            }
-
-            .slide-item .popup-img img {
-                width: 150px;
-                height: 150px;
-                object-fit: cover;
-            }
-
-            .slide-item .popup-text {
-                flex: 1;
-            }
-
-            .slide-item .popup-text h2 {
-                font-size: 18px;
-                font-weight: 700;
-                margin: 0 0 8px 0;
-                color: #000;
-            }
-
-            .slide-item .popup-text h4 {
-                font-size: 12px;
-                font-weight: 400;
-                margin: 0 0 12px 0;
-                color: #999;
-            }
-
-            .slide-item .popup-text p {
-                font-size: 12px;
-                color: #000;
-                line-height: 20px;
+                right: 10px;
                 margin: 0;
             }
 
+            .speaker-dialog-close,
+            .speaker-dialog-nav-button {
+                min-width: 44px;
+                min-height: 44px;
+                border: 1px solid #C18A2C;
+                background: transparent;
+                color: #fff;
+                cursor: pointer;
+            }
 
+            .speaker-dialog-close {
+                border-radius: 50%;
+                font-size: 30px;
+                line-height: 1;
+                position:relative;
+                z-index: 9;
+            }
+            .speaker-dialog-close span{
+                margin-top:-5px;
+                display:block;
+            }
+
+            .speaker-dialog-content {
+                display: flex;
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .speaker-dialog-speaker {
+                display: flex;
+                align-items: center;
+                gap: 28px;
+                width: 100%;
+            }
+
+            .speaker-dialog-speaker > img {
+                display: block;
+                flex: 0 0 220px;
+                width: 220px;
+                height: 240px;
+                object-fit: contain;
+            }
+
+            .speaker-dialog-details {
+                flex: 1;
+            }
+
+            .speaker-dialog-position {
+                margin: 0 0 8px;
+                color: #9B9B9B;
+                font-size: 13px;
+            }
+
+            .speaker-dialog-details h1 {
+                margin:0;
+                color: #C18A2C;
+                font-size: 26px;
+                line-height: 1.2;
+                font-weight: 700;
+            }
+
+            .speaker-dialog-details > p:not(.speaker-dialog-position, .speaker-info) {
+                margin: 0 0 10px;
+                color: #ccc;
+                font-size: 12px;
+                line-height: 1.5;
+            }
+            .speaker-info{
+                font-size:16px;
+                line-height: 22px;
+            }
+
+            .speaker-dialog-navigation {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 12px;
+                width: 100%;
+            }
+
+            .speaker-dialog-nav-button {
+                padding: 8px 14px;
+                font: inherit;
+            }
+
+            .speaker-dialog-nav-button span {
+                font-size: 24px;
+                vertical-align: -2px;
+            }
+
+            .speaker-dialog-nav-button span:first-child {
+                margin-right: 12px;
+            }
+
+            .speaker-dialog-nav-button span:last-child {
+                margin-left: 12px;
+            }
+
+            .speaker-dialog-close:focus-visible,
+            .speaker-dialog-nav-button:focus-visible {
+                outline: 2px solid #fff;
+                outline-offset: 3px;
+            }
+
+            @keyframes speaker-enter-from-right {
+                from {
+                    opacity: 0.55;
+                    transform: translateX(48px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+
+            @keyframes speaker-enter-from-left {
+                from {
+                    opacity: 0.55;
+                    transform: translateX(-48px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+
+            @media (prefers-reduced-motion: no-preference) {
+                .speaker-dialog-speaker--next {
+                    animation: speaker-enter-from-right 360ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+                }
+
+                .speaker-dialog-speaker--previous {
+                    animation: speaker-enter-from-left 360ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+                }
+            }
 
             @media screen and (max-width: 769px) {
-                .slide-item .slide-inner {
-                    flex-direction: column;
+                .speaker-dialog {
+                    padding: 48px 20px 24px;
                 }
 
-                .popup-slider .slick-arrow {
-                    bottom: -100px;
-                    top: auto;
-                    background-size: 70%;
-                    background-repeat: no-repeat;
-                    background-position: center;
+                .speaker-dialog-speaker {
+                    flex-direction: column;
+                    gap: 16px;
                 }
 
-                .slide-item {
-                    flex-direction: column;
-                    align-items: center;
+                .speaker-dialog-speaker > img {
+                    flex: 0 0 auto;
+                    width: min(100%, 220px);
+                    height: 180px;
+                }
+
+                .speaker-dialog-details {
                     text-align: center;
-                }
-
-                .popup-slider .slick-prev {
-                    left: 30%;
-                }
-
-                .popup-slider .slick-next {
-                    right: 30%;
-                }
-
-                .slide-item .popup-img {
-                    margin-bottom: 15px;
-                    margin: 0 auto;
-                }
-
-                .popup-content {
-                    flex-direction: column;
-                    align-items: center;
-                    gap: 20px;
                 }
 
                 .mnguestwrap {
