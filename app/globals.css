@@ -60,6 +60,7 @@
 body {
   background: #0a0a0a;
   color: #ededed;
+  font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
 }
 
 .cs-page {
