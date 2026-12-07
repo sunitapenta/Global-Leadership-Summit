@@ -41,6 +41,7 @@ function NextArrow({ className, style, onClick }: ArrowProps) {
 
 export default function Pspeakers() {
     const [currentSlide, setCurrentSlide] = useState(0);
+
     const settings = {
         accessibility: true,
         arrows: true,
@@ -86,6 +87,7 @@ export default function Pspeakers() {
                     </p>
                 </div>
             </div>
+
         </section>
     );
 }
